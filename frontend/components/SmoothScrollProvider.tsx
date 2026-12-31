@@ -15,9 +15,19 @@ export default function SmoothScrollProvider({
   const lenisRef = useRef<LenisRef>(null);
 
   useEffect(() => {
+    let subscribedLenis: LenisRef["lenis"];
+
     function update(time: number) {
       // GSAP ticker passes time in seconds; Lenis expects milliseconds
-      lenisRef.current?.lenis?.raf(time * 1000);
+      const lenis = lenisRef.current?.lenis;
+
+      if (lenis !== subscribedLenis) {
+        subscribedLenis?.off("scroll", ScrollTrigger.update);
+        lenis?.on("scroll", ScrollTrigger.update);
+        subscribedLenis = lenis;
+      }
+
+      lenis?.raf(time * 1000);
     }
 
     gsap.ticker.add(update);
@@ -25,6 +35,7 @@ export default function SmoothScrollProvider({
 
     return () => {
       gsap.ticker.remove(update);
+      subscribedLenis?.off("scroll", ScrollTrigger.update);
     };
   }, []);
 
@@ -34,8 +45,10 @@ export default function SmoothScrollProvider({
       root
       options={{
         autoRaf: false, // Driven manually by GSAP ticker above
-        lerp: 0.08, // Lower = smoother/heavier inertia (0.05 - 0.12 is ideal)
+        lerp: 0.1,
+        wheelMultiplier: 0.8,
         smoothWheel: true,
+        anchors: true,
       }}
     >
       {children}

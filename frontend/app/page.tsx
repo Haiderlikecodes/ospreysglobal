@@ -1,322 +1,562 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, Check, Sparkles, Layers, Zap, Shield } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  ClipboardCheck,
+  Menu,
+  PackageCheck,
+  Ship,
+  Truck,
+  Warehouse,
+  X,
+} from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const siteUrl = "https://ospreysglobal.com";
+const quoteUrl = `${siteUrl}/contact/#quote`;
+
+const navigation = [
+  { label: "Home", href: `${siteUrl}/` },
+  { label: "About us", href: `${siteUrl}/about/` },
+  { label: "Services", href: `${siteUrl}/services/` },
+  { label: "Industries", href: `${siteUrl}/industries/` },
+  { label: "Guides", href: `${siteUrl}/guides/` },
+  { label: "FAQs", href: `${siteUrl}/faqs/` },
+  { label: "Contact us", href: `${siteUrl}/contact/` },
+];
+
+const included = [
+  "Ocean and air freight options for each order",
+  "Customs documents gathered for a licensed broker",
+  "Dispatch and delivery planned before arrival",
+  "Purchase orders followed from supplier to stock",
+];
+
+const quoteDetails = [
+  "What you buy and which countries it comes from",
+  "How often you ship, and how much",
+  "Where the goods need to end up",
+  "What is going wrong today, if anything",
+];
+
+const steps = [
+  {
+    number: "01",
+    icon: ClipboardCheck,
+    title: "Plan the order",
+    description: "We check supplier dates, delivery terms and documents.",
+  },
+  {
+    number: "02",
+    icon: Ship,
+    title: "Move the freight",
+    description: "Partners carry the goods by ocean or air.",
+  },
+  {
+    number: "03",
+    icon: PackageCheck,
+    title: "Clear customs",
+    description: "A licensed broker files the entry.",
+  },
+  {
+    number: "04",
+    icon: Warehouse,
+    title: "Deliver and store",
+    description: "A truck brings the goods in, and your stock records are updated.",
+  },
+];
+
+const services = [
+  {
+    title: "Freight Forwarding",
+    description: "Your shipment arranged from origin to destination.",
+    href: `${siteUrl}/freight-forwarding/`,
+    icon: Ship,
+  },
+  {
+    title: "Customs Clearance",
+    description: "Entries prepared and filed by a licensed customs broker.",
+    href: `${siteUrl}/customs-clearance/`,
+    icon: ClipboardCheck,
+  },
+  {
+    title: "Freight Dispatch and Coordination",
+    description: "Pickups, appointments and updates handled in one place.",
+    href: `${siteUrl}/freight-dispatch/`,
+    icon: Truck,
+  },
+];
+
+const questions = [
+  {
+    question: "What is included in international logistics?",
+    answer:
+      "Usually transport, customs clearance, local delivery, documents and storage. You can use us for all of it or for one part.",
+  },
+  {
+    question: "Do you handle imports and exports?",
+    answer:
+      "Tell us the route and the goods. We will say whether our partners can cover it before you commit.",
+  },
+  {
+    question: "Where are you based?",
+    answer:
+      "Branchburg, New Jersey, in the same state as the Port Newark and Elizabeth container terminals.",
+  },
+  {
+    question: "I am importing for the first time. Where do I start?",
+    answer:
+      "Read our guide to how international shipping works, then send us your supplier’s location and the goods.",
+    href: `${siteUrl}/how-international-shipping-works/`,
+  },
+];
 
 export default function LandingPage() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      // 1. Hero staggered text entrance
-      gsap.from(".hero-reveal", {
-        y: 36,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.12,
-        ease: "power3.out",
+      const motion = gsap.matchMedia();
+
+      motion.add("(prefers-reduced-motion: no-preference)", () => {
+        const pageLoad = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+        pageLoad
+          .from(".brand", { y: -12, autoAlpha: 0, duration: 0.55 })
+          .from(
+            ".desktop-nav a",
+            { y: -10, autoAlpha: 0, duration: 0.45, stagger: 0.07 },
+            "-=0.32"
+          )
+          .from(
+            ".header-quote, .mobile-menu summary",
+            { y: -8, autoAlpha: 0, duration: 0.45 },
+            "-=0.3"
+          )
+          .from(".hero-photo", { scale: 1.04, autoAlpha: 0, duration: 1.1 }, "-=0.15")
+          .from(
+            ".hero-reveal",
+            { y: 28, autoAlpha: 0, duration: 0.75, stagger: 0.12 },
+            "-=0.75"
+          )
+          .from(
+            ".hero-title-reveal",
+            {
+              clipPath: "inset(100% 0 0 0)",
+              yPercent: 18,
+              duration: 0.9,
+              ease: "power3.out",
+            },
+            "-=0.65"
+          )
+          .from(
+            ".hero-accent",
+            {
+              scaleX: 0,
+              transformOrigin: "left center",
+              duration: 0.8,
+              ease: "power3.inOut",
+            },
+            "-=0.42"
+          )
+          .from(
+            ".hero-float-card",
+            { y: 14, scale: 0.94, autoAlpha: 0, duration: 0.6, stagger: 0.12 },
+            "-=0.7"
+          );
+
+        gsap.to(".hero-float-inner", {
+          y: -7,
+          duration: 2.8,
+          repeat: -1,
+          yoyo: true,
+          stagger: 0.45,
+          ease: "sine.inOut",
+          delay: 1.8,
+          scrollTrigger: {
+            trigger: ".hero",
+            start: "top bottom",
+            end: "bottom top",
+            toggleActions: "play pause play pause",
+          },
+        });
+
+        const staggeredItems = new Set<HTMLElement>();
+
+        gsap.utils.toArray<HTMLElement>(".stagger-reveal").forEach((group) => {
+          const items = Array.from(group.querySelectorAll<HTMLElement>(".scroll-reveal"));
+          items.forEach((item) => staggeredItems.add(item));
+
+          gsap.from(items, {
+            y: 24,
+            scale: 0.98,
+            autoAlpha: 0,
+            duration: 0.68,
+            stagger: 0.1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: group,
+              start: "top 86%",
+              once: true,
+            },
+          });
+        });
+
+        gsap.utils.toArray<HTMLElement>(".text-reveal").forEach((element) => {
+          gsap.from(element, {
+            clipPath: "inset(100% 0 0 0)",
+            duration: 0.85,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: element,
+              start: "top 88%",
+              once: true,
+            },
+          });
+        });
+
+        gsap.utils.toArray<HTMLElement>(".scroll-reveal").forEach((element) => {
+          if (staggeredItems.has(element)) return;
+
+          gsap.from(element, {
+            y: 20,
+            autoAlpha: 0,
+            duration: 0.6,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: element,
+              start: "top 86%",
+              once: true,
+            },
+          });
+        });
       });
 
-      // 2. Highlight marker sweep (GPU scaleX instead of width)
-      gsap.from(".highlight-bar", {
-        scaleX: 0,
-        transformOrigin: "left center",
-        duration: 0.8,
-        delay: 0.45,
-        ease: "power3.inOut",
-      });
-
-      // 3. Continuous gentle float on hero floating badges
-      gsap.to(".float-badge", {
-        y: -12,
-        duration: 2.4,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        stagger: 0.4,
-      });
-
-      // 4. Smooth Light-to-Dark theme transition on scroll
-      gsap.to(".theme-wrapper", {
-        backgroundColor: "#0B0D13",
-        color: "#F8FAFC",
-        scrollTrigger: {
-          trigger: ".dark-zone-trigger",
-          start: "top 65%",
-          end: "top 20%",
-          scrub: true,
-        },
-      });
-
-      // 5. Feature cards staggered entrance
-      gsap.from(".bento-card", {
-        y: 40,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.12,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".bento-grid",
-          start: "top 80%",
-        },
-      });
-
-      // 6. Pricing cards reveal
-      gsap.from(".pricing-card", {
-        y: 50,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".pricing-grid",
-          start: "top 78%",
-        },
-      });
+      return () => motion.revert();
     },
     { scope: containerRef }
   );
 
   return (
-    <div
-      ref={containerRef}
-      className="theme-wrapper min-h-screen bg-[#F7F7F5] text-slate-900 transition-colors"
-    >
-      {/* Floating Navbar */}
-      <header className="sticky top-4 z-50 mx-auto max-w-5xl px-4">
-        <nav className="flex items-center justify-between rounded-full border border-black/10 bg-white/80 px-6 py-3 backdrop-blur-md shadow-sm">
-          <div className="flex items-center gap-2 font-bold text-slate-900">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white">
-              <Sparkles className="h-4 w-4" />
-            </span>
-            Sparkline
-          </div>
-          <div className="hidden gap-8 text-sm font-medium text-slate-600 md:flex">
-            <a href="#features" className="hover:text-slate-950">Features</a>
-            <a href="#community" className="hover:text-slate-950">Community</a>
-            <a href="#pricing" className="hover:text-slate-950">Pricing</a>
-          </div>
-          <button className="rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-600 transition-colors">
-            Get free demo
-          </button>
-        </nav>
+    <div ref={containerRef} className="site-shell">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+
+      <header className="site-header">
+        <div className="header-inner">
+          <a className="brand" href={`${siteUrl}/`} aria-label="Ospreys Global home">
+            <Image
+              src={`${siteUrl}/wp-content/themes/ospreys-global/images/logo.png`}
+              alt="Ospreys Global"
+              width={720}
+              height={226}
+              priority
+              unoptimized
+            />
+          </a>
+
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {navigation.map((item) => (
+              <a key={item.label} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <a className="button button-orange header-quote" href={quoteUrl}>
+            Get a quote
+            <ArrowUpRight aria-hidden="true" size={17} />
+          </a>
+
+          <details className="mobile-menu">
+            <summary aria-label="Toggle navigation">
+              <Menu className="menu-open" aria-hidden="true" size={24} />
+              <X className="menu-close" aria-hidden="true" size={24} />
+            </summary>
+            <nav className="mobile-nav" aria-label="Mobile navigation">
+              {navigation.map((item) => (
+                <a key={item.label} href={item.href}>
+                  {item.label}
+                  <ArrowUpRight aria-hidden="true" size={16} />
+                </a>
+              ))}
+              <a className="mobile-quote" href={quoteUrl}>
+                Get a quote <ArrowRight aria-hidden="true" size={16} />
+              </a>
+            </nav>
+          </details>
+        </div>
       </header>
 
-      {/* HERO SECTION */}
-      <section className="relative mx-auto max-w-6xl px-6 pt-24 pb-32 text-center">
-        <div className="hero-reveal inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1.5 text-xs font-semibold text-indigo-700">
-          <span>New in 2026</span>
-          <span className="h-1 w-1 rounded-full bg-indigo-600" />
-          <span>Visual Workflow Engine 2.0</span>
-        </div>
-
-        <h1 className="hero-reveal mx-auto mt-8 max-w-4xl text-5xl font-extrabold tracking-tight sm:text-7xl leading-[1.08]">
-          Turn complex ops into{" "}
-          <span className="relative inline-block px-2">
-            <span className="relative z-10 text-indigo-950">effortless flow</span>
-            <span className="highlight-bar absolute inset-x-0 bottom-2 z-0 h-5 rounded-md bg-amber-300/80" />
-          </span>
-        </h1>
-
-        <p className="hero-reveal mx-auto mt-6 max-w-2xl text-lg text-slate-600">
-          Connect your tools, automate handoffs, and ship twice as fast with real-time visual pipelines built for modern product teams.
-        </p>
-
-        <div className="hero-reveal mt-10 flex flex-wrap items-center justify-center gap-4">
-          <button className="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 hover:bg-indigo-700 transition">
-            Start building free <ArrowRight className="h-4 w-4" />
-          </button>
-          <button className="rounded-full border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
-            Watch 2-min tour
-          </button>
-        </div>
-
-        {/* Isometric / Floating Dashboard Preview */}
-        <div className="hero-reveal relative mx-auto mt-20 max-w-4xl">
-          {/* Floating Badges */}
-          <div className="float-badge absolute -left-4 -top-6 z-20 hidden rounded-2xl border border-black/5 bg-white p-4 shadow-xl sm:flex items-center gap-3 text-left">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
-              <Zap className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-slate-900">99.98% Uptime</p>
-              <p className="text-[11px] text-slate-500">Zero dropped webhooks</p>
-            </div>
-          </div>
-
-          <div className="float-badge absolute -right-4 -bottom-6 z-20 hidden rounded-2xl border border-black/5 bg-white p-4 shadow-xl sm:flex items-center gap-3 text-left">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600">
-              <Layers className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-slate-900">140+ Integrations</p>
-              <p className="text-[11px] text-slate-500">Syncs in under 50ms</p>
-            </div>
-          </div>
-
-          {/* Main Card Frame */}
-          <div className="rounded-3xl border border-black/10 bg-white p-4 shadow-2xl">
-            <div className="grid grid-cols-1 gap-4 rounded-2xl bg-slate-950 p-8 text-left text-white md:grid-cols-3">
-              <div className="rounded-xl border border-white/10 bg-white/5 p-5">
-                <span className="text-xs font-medium text-indigo-400">01 / Trigger</span>
-                <h3 className="mt-2 font-semibold">New Customer Signup</h3>
-                <p className="mt-1 text-xs text-slate-400">Enriches profile & assigns workspace tier automatically.</p>
-              </div>
-              <div className="rounded-xl border border-indigo-500/40 bg-indigo-500/10 p-5">
-                <span className="text-xs font-medium text-amber-300">02 / Logic</span>
-                <h3 className="mt-2 font-semibold">Smart Routing</h3>
-                <p className="mt-1 text-xs text-slate-300">Scores intent and notifies the right Slack channel.</p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-white/5 p-5">
-                <span className="text-xs font-medium text-emerald-400">03 / Action</span>
-                <h3 className="mt-2 font-semibold">Provision & Onboard</h3>
-                <p className="mt-1 text-xs text-slate-400">Sends tailored sequence and creates CRM deal.</p>
+      <main id="main-content">
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-photo" role="img" aria-label="Aerial view of a container port at dusk" />
+          <div className="hero-blue">
+            <div className="hero-copy">
+              <p className="eyebrow hero-reveal">
+                <span className="eyebrow-dot" />
+                Your supply chain, brought together
+              </p>
+              <h1 className="hero-title-reveal" id="hero-title">
+                International
+                <br />
+                <span className="hero-title-accent">Logistics</span>
+              </h1>
+              <span className="hero-accent" aria-hidden="true" />
+              <p className="hero-description hero-reveal">
+                From your supplier’s door to your warehouse shelf, with one point of contact.
+              </p>
+              <div className="hero-actions hero-reveal">
+                <a className="button button-orange" href={quoteUrl}>
+                  Get a quote <ArrowRight aria-hidden="true" size={17} />
+                </a>
+                <a className="text-link text-link-light" href="#how-it-works">
+                  See how it works <ArrowRight aria-hidden="true" size={16} />
+                </a>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+          <div className="hero-float-card hero-float-one" aria-hidden="true">
+            <span className="hero-float-inner">
+              <span className="hero-float-icon">
+                <Ship size={18} />
+              </span>
+              <span>Ocean freight</span>
+            </span>
+          </div>
+          <div className="hero-float-card hero-float-two" aria-hidden="true">
+            <span className="hero-float-inner">
+              <span className="hero-float-icon">
+                <ClipboardCheck size={18} />
+              </span>
+              <span>Customs cleared</span>
+            </span>
+          </div>
+          <div className="hero-caption">
+            <span className="caption-line" />
+            <span>One point of contact. From origin to delivery.</span>
+          </div>
+        </section>
 
-      {/* BENTO FEATURES SECTION */}
-      <section id="features" className="mx-auto max-w-6xl px-6 py-24">
-        <div className="max-w-2xl">
-          <p className="text-sm font-bold uppercase tracking-wider text-indigo-600">Capabilities</p>
-          <h2 className="mt-2 text-3xl font-extrabold sm:text-5xl">
-            Built for speed, clarity, and scale.
-          </h2>
-        </div>
-
-        <div className="bento-grid mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {[
-            {
-              icon: <Zap className="h-6 w-6 text-amber-500" />,
-              title: "Instant Edge Execution",
-              desc: "Every workflow compiles down to edge functions with sub-50ms cold starts globally.",
-            },
-            {
-              icon: <Layers className="h-6 w-6 text-indigo-600" />,
-              title: "Visual Version Control",
-              desc: "Branch, preview, and roll back any automation pipeline with one click.",
-            },
-            {
-              icon: <Shield className="h-6 w-6 text-emerald-600" />,
-              title: "SOC2 Type II Ready",
-              desc: "End-to-end encrypted secrets, role-based access, and live audit trails.",
-            },
-          ].map((item, idx) => (
-            <div
-              key={idx}
-              className="bento-card rounded-3xl border border-black/10 bg-white/90 p-8 text-slate-900 shadow-sm"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100">
-                {item.icon}
-              </div>
-              <h3 className="mt-6 text-xl font-bold">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
+        <section className="intro-section content-wrap" aria-labelledby="intro-title">
+          <div className="intro-copy scroll-reveal">
+            <p className="section-kicker">International logistics</p>
+            <h2 className="text-reveal" id="intro-title">
+              A complicated journey.
+              <br />
+              <span className="accent-text">One team coordinating it.</span>
+            </h2>
+            <p className="intro-lead">
+              International logistics is everything that has to happen between a supplier in one
+              country and a shelf in another: transport, documents, customs, trucking and storage.
+            </p>
+            <p>
+              We plan those steps as one job. Licensed partners carry out the{" "}
+              <a href={`${siteUrl}/freight-forwarding/`}>freight forwarding</a>,{" "}
+              <a href={`${siteUrl}/customs-clearance/`}>customs clearance</a> and{" "}
+              <a href={`${siteUrl}/drayage-and-trucking/`}>trucking</a>. Our own team handles
+              planning, <a href={`${siteUrl}/purchase-order-management/`}>purchase orders</a> and{" "}
+              <a href={`${siteUrl}/warehousing-and-distribution-support/`}>
+                warehousing support
+              </a>
+              .
+            </p>
+            <div className="partner-note">
+              <span className="note-icon">
+                <Check aria-hidden="true" size={17} />
+              </span>
+              <p>
+                Freight, customs and trucking are carried out by our licensed partners. Ospreys
+                Global coordinates them and stays your point of contact.
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
 
-      {/* DARK ZONE TRIGGER: COMMUNITY + PRICING */}
-      <div className="dark-zone-trigger pt-16">
-        {/* COMMUNITY SECTION */}
-        <section id="community" className="mx-auto max-w-6xl px-6 py-24 text-center">
-          <span className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-indigo-300">
-            Community
-          </span>
-          <h2 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold sm:text-5xl">
-            Trusted by 18,000+ builders shipping every day
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-slate-400">
-            Clone community-vetted templates, share custom nodes, and get answers in minutes.
-          </p>
+          <aside className="quote-card scroll-reveal" aria-labelledby="quote-title">
+            <div className="quote-card-top">
+              <span className="quote-icon">
+                <ClipboardCheck aria-hidden="true" size={22} />
+              </span>
+              <span className="quote-label">A little detail goes a long way</span>
+            </div>
+            <h2 id="quote-title">What we need for a quote</h2>
+            <ul>
+              {quoteDetails.map((detail) => (
+                <li key={detail}>
+                  <span className="quote-check">
+                    <Check aria-hidden="true" size={14} />
+                  </span>
+                  {detail}
+                </li>
+              ))}
+            </ul>
+            <a className="button button-orange quote-cta" href={quoteUrl}>
+              Tell us about your shipment
+              <ArrowRight aria-hidden="true" size={17} />
+            </a>
+            <a className="quote-phone" href="tel:+19086668786">
+              Or call (908) 666-8786
+            </a>
+          </aside>
+        </section>
 
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {[
-              { metric: "18k+", label: "Active Teams" },
-              { metric: "420M", label: "Monthly Runs" },
-              { metric: "1,200+", label: "Public Templates" },
-              { metric: "4.9/5", label: "G2 Rating" },
-            ].map((stat, i) => (
-              <div
-                key={i}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm"
-              >
-                <div className="text-3xl font-extrabold text-white">{stat.metric}</div>
-                <div className="mt-1 text-xs text-slate-400">{stat.label}</div>
-              </div>
+        <section className="included-section" aria-labelledby="included-title">
+          <div className="content-wrap included-layout">
+            <div className="included-heading scroll-reveal">
+              <p className="section-kicker">One coordinated service</p>
+              <h2 className="text-reveal" id="included-title">
+                What’s <span className="accent-text">included</span>
+              </h2>
+              <p>
+                Every shipment is different. We bring the moving parts into one clear plan, built
+                around your order.
+              </p>
+            </div>
+            <ul className="included-list stagger-reveal">
+              {included.map((item, index) => (
+                <li className="included-item scroll-reveal" key={item}>
+                  <span className="included-number">0{index + 1}</span>
+                  <span>{item}</span>
+                  <Check className="included-check" aria-hidden="true" size={19} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="process-section" id="how-it-works" aria-labelledby="process-title">
+          <div className="content-wrap">
+            <div className="process-heading scroll-reveal">
+              <p className="section-kicker section-kicker-light">From supplier to shelf</p>
+              <h2 className="text-reveal" id="process-title">
+                How it <span>works</span>
+              </h2>
+              <p>Each step planned and coordinated, with one team keeping it moving.</p>
+            </div>
+            <ol className="steps-grid stagger-reveal">
+              {steps.map((step) => (
+                <li className="step-card scroll-reveal" key={step.number}>
+                  <div className="step-topline">
+                    <span className="step-number">{step.number}</span>
+                    <step.icon className="step-icon" aria-hidden="true" size={25} strokeWidth={1.7} />
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="faq-section content-wrap" aria-labelledby="faq-title">
+          <div className="faq-intro scroll-reveal">
+            <p className="section-kicker">Good to know</p>
+            <h2 className="text-reveal" id="faq-title">
+              Common
+              <br />
+              <span className="accent-text">questions</span>
+            </h2>
+            <p>New to international shipping? Start with a question—or just talk to us.</p>
+            <a className="text-link" href={`${siteUrl}/faqs/`}>
+              Read all FAQs <ArrowRight aria-hidden="true" size={16} />
+            </a>
+          </div>
+          <div className="faq-list stagger-reveal">
+            {questions.map((item) => (
+              <details className="faq-item scroll-reveal" key={item.question}>
+                <summary>
+                  <span>{item.question}</span>
+                  <ChevronDown className="faq-chevron" aria-hidden="true" size={19} />
+                </summary>
+                <p>
+                  {item.href ? (
+                    <>
+                      Read our guide to{" "}
+                      <a href={item.href}>how international shipping works</a>, then send us your
+                      supplier’s location and the goods.
+                    </>
+                  ) : (
+                    item.answer
+                  )}
+                </p>
+              </details>
             ))}
           </div>
         </section>
 
-        {/* PRICING SECTION */}
-        <section id="pricing" className="mx-auto max-w-5xl px-6 py-24">
-          <div className="text-center">
-            <h2 className="text-4xl font-extrabold sm:text-5xl">Simple, transparent pricing</h2>
-            <p className="mt-3 text-slate-400">Start free, upgrade when your volume grows.</p>
-          </div>
-
-          <div className="pricing-grid mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
-            {/* Starter Tier */}
-            <div className="pricing-card rounded-3xl border border-white/10 bg-white/[0.04] p-8">
-              <h3 className="text-lg font-bold text-white">Starter</h3>
-              <div className="mt-4 flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-white">$0</span>
-                <span className="text-sm text-slate-400">/ month</span>
+        <section className="services-section" aria-labelledby="services-title">
+          <div className="content-wrap">
+            <div className="services-heading scroll-reveal">
+              <div>
+                <p className="section-kicker">More ways we can help</p>
+                <h2 className="text-reveal" id="services-title">
+                  Related <span className="accent-text">services</span>
+                </h2>
               </div>
-              <p className="mt-2 text-sm text-slate-400">For solo makers and early prototypes.</p>
-              <ul className="mt-6 space-y-3 text-sm text-slate-300">
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-indigo-400" /> Up to 5 active workflows</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-indigo-400" /> 10,000 task runs / mo</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-indigo-400" /> Community templates</li>
-              </ul>
-              <button className="mt-8 w-full rounded-full border border-white/20 py-3 text-sm font-semibold text-white hover:bg-white/10 transition">
-                Start for free
-              </button>
+              <a className="text-link" href={`${siteUrl}/services/`}>
+                Explore all services <ArrowRight aria-hidden="true" size={16} />
+              </a>
             </div>
-
-            {/* Pro Tier */}
-            <div className="pricing-card relative rounded-3xl border border-indigo-500/50 bg-gradient-to-b from-indigo-600/20 to-white/[0.04] p-8">
-              <span className="absolute right-6 top-6 rounded-full bg-indigo-500 px-3 py-1 text-[11px] font-bold text-white">
-                POPULAR
-              </span>
-              <h3 className="text-lg font-bold text-white">Pro Team</h3>
-              <div className="mt-4 flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-white">$49</span>
-                <span className="text-sm text-slate-400">/ month</span>
-              </div>
-              <p className="mt-2 text-sm text-slate-400">For fast-moving teams scaling operations.</p>
-              <ul className="mt-6 space-y-3 text-sm text-slate-200">
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-amber-300" /> Unlimited workflows & branches</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-amber-300" /> 250,000 task runs / mo</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-amber-300" /> Custom webhooks & SSO</li>
-              </ul>
-              <button className="mt-8 w-full rounded-full bg-indigo-600 py-3 text-sm font-semibold text-white hover:bg-indigo-500 transition">
-                Get free demo
-              </button>
+            <div className="service-grid stagger-reveal">
+              {services.map((service, index) => (
+                <a
+                  className="service-card scroll-reveal"
+                  href={service.href}
+                  key={service.title}
+                >
+                  <div className="service-card-top">
+                    <span className="service-icon">
+                      <service.icon aria-hidden="true" size={23} strokeWidth={1.8} />
+                    </span>
+                    <span className="service-index">0{index + 1}</span>
+                  </div>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                  <span className="service-more">
+                    Read more <ArrowUpRight aria-hidden="true" size={16} />
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* BOTTOM CTA DOCK */}
-        <footer className="mx-auto max-w-5xl px-6 pb-20">
-          <div className="flex flex-col items-center justify-between gap-6 rounded-3xl border border-white/10 bg-white/[0.05] p-10 text-center sm:flex-row sm:text-left">
-            <div>
-              <h3 className="text-2xl font-bold text-white">Ready to streamline your stack?</h3>
-              <p className="mt-1 text-sm text-slate-400">Book a tailored 15-minute walkthrough with our team.</p>
+        <footer className="site-footer">
+          <div className="content-wrap footer-inner stagger-reveal">
+            <div className="footer-copy scroll-reveal">
+              <p className="section-kicker section-kicker-light">Here when you need us</p>
+              <h2 className="text-reveal">Have a question? Call us.</h2>
+              <p>We’ll talk through what you need to move or store.</p>
             </div>
-            <button className="shrink-0 rounded-full bg-amber-300 px-7 py-3.5 text-sm font-bold text-slate-950 hover:bg-amber-200 transition">
-              Get free demo
-            </button>
+            <a className="button button-orange footer-call scroll-reveal" href="tel:+19086668786">
+              (908) 666-8786 <ArrowRight aria-hidden="true" size={17} />
+            </a>
+            <div className="footer-bottom scroll-reveal">
+              <a className="footer-brand" href={`${siteUrl}/`}>
+                <Image
+                  src={`${siteUrl}/wp-content/themes/ospreys-global/images/logo.png`}
+                  alt="Ospreys Global"
+                  width={720}
+                  height={226}
+                  unoptimized
+                />
+              </a>
+              <span>International logistics, coordinated with care.</span>
+              <a href={`${siteUrl}/contact/`}>Contact us <ArrowUpRight aria-hidden="true" size={14} /></a>
+            </div>
           </div>
         </footer>
-      </div>
+      </main>
     </div>
   );
 }

@@ -9,8 +9,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Sparkline — Automated Workflow Showcase",
-  description: "Smooth scroll and choreographed animations in Next.js",
+  title: "International Logistics | Ospreys Global",
+  description:
+    "From your supplier’s door to your warehouse shelf. Ospreys Global coordinates freight, customs, trucking and storage with one point of contact.",
 };
 
 export default function RootLayout({

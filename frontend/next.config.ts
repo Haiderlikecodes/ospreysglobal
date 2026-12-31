@@ -1,12 +1,19 @@
 import type { NextConfig } from "next";
 
+const isGitHubActions = process.env.GITHUB_ACTIONS === "true";
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  ...(isGitHubActions ? { output: "export" as const } : {}),
+  basePath: isGitHubActions ? "/ospreysglobal" : "",
+  trailingSlash: true,
+  images: {
+    unoptimized: true,
+  },
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: !isGitHubActions,
+  partialPrefetching: !isGitHubActions,
   turbopack: {
     rules: {
       "*.css": {
