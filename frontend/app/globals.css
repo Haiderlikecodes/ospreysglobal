@@ -6,11 +6,33 @@
   --navy-dark: #051c45;
   --accent: #70aaff;
   --accent-dark: #3477d4;
+  --button-bg: #3477d4;
+  --heading: var(--navy-deep);
+  --link: var(--navy);
   --ink: #192942;
   --muted: #637087;
   --line: #dfe5ed;
   --paper: #fbf8f1;
   --soft: #f3f0e8;
+  --blue-panel: #e9f1ff;
+  --blue-icon: #edf2f8;
+  --mobile-hover: #eff5fd;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --heading: #e5eefb;
+  --link: #9bc4ff;
+  --accent: #8dbaff;
+  --accent-dark: #9bc4ff;
+  --ink: #e3ebf5;
+  --muted: #a7b6c9;
+  --line: #304052;
+  --paper: #111b27;
+  --soft: #182534;
+  --blue-panel: #1b2b3d;
+  --blue-icon: #223448;
+  --mobile-hover: #203349;
 }
 
 @theme inline {
@@ -79,7 +101,7 @@ summary:focus-visible {
   transform: translateY(-150%);
   border-radius: 0.25rem;
   background: var(--paper);
-  color: var(--navy);
+  color: var(--link);
   font-weight: 700;
 }
 
@@ -93,6 +115,61 @@ summary:focus-visible {
   min-height: 0;
   padding: 12px 0;
   background: transparent;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  min-height: 42px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--heading);
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.desktop-theme-toggle {
+  width: 42px;
+  min-height: 42px;
+  padding: 0;
+  border-radius: 12px;
+}
+
+.header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.theme-toggle svg {
+  color: var(--accent-dark);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.mobile-theme-toggle {
+  display: none;
 }
 
 .header-inner {
@@ -169,7 +246,7 @@ summary:focus-visible {
   .header-inner:hover {
     transform: translateY(-2px);
     border-color: rgba(52, 119, 212, 0.28);
-    background: #fffdf8;
+    background: var(--paper);
     box-shadow: 0 14px 34px rgba(18, 36, 59, 0.12);
   }
 }
@@ -201,7 +278,7 @@ summary:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--navy-deep);
+  color: var(--heading);
   font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
@@ -225,7 +302,7 @@ summary:focus-visible {
 
 .desktop-nav a:hover,
 .desktop-nav a:focus-visible {
-  color: var(--accent-dark);
+  color: var(--link);
 }
 
 .desktop-nav a:hover::after,
@@ -267,7 +344,7 @@ summary:focus-visible {
 }
 
 .button-primary {
-  background: var(--accent-dark);
+  background: var(--button-bg);
   color: white;
 }
 
@@ -278,9 +355,11 @@ summary:focus-visible {
 .header-quote {
   position: relative;
   isolation: isolate;
-  min-width: 162px;
+  min-width: 150px;
   min-height: 54px;
   overflow: hidden;
+  gap: 8px;
+  padding: 0 34px 0 16px;
   border-color: rgb(255 255 255 / 25%);
   border-radius: 10px;
   background: linear-gradient(135deg, #0b3984 0%, var(--navy) 58%, var(--navy-deep) 100%);
@@ -512,7 +591,7 @@ summary:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--navy);
+  color: var(--link);
   font-size: 14px;
   font-weight: 800;
   text-decoration-color: transparent;
@@ -523,7 +602,7 @@ summary:focus-visible {
 }
 
 .text-link:hover {
-  color: var(--accent-dark);
+  color: var(--link);
   text-decoration: underline;
   text-decoration-color: currentColor;
 }
@@ -577,7 +656,7 @@ summary:focus-visible {
 .capabilities-heading h2,
 .services-heading h2 {
   margin: 0;
-  color: var(--navy-deep);
+  color: var(--heading);
   font-size: clamp(32px, 4vw, 43px);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -606,7 +685,7 @@ summary:focus-visible {
 
 .intro-copy a:not(.text-link),
 .faq-item p a {
-  color: var(--navy);
+  color: var(--link);
   font-weight: 700;
   text-decoration-color: #aab9d0;
   text-underline-offset: 3px;
@@ -614,7 +693,7 @@ summary:focus-visible {
 
 .intro-copy a:not(.text-link):hover,
 .faq-item p a:hover {
-  color: var(--accent-dark);
+  color: var(--link);
 }
 
 .partner-note {
@@ -634,7 +713,7 @@ summary:focus-visible {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  background: #eaf3ff;
+  background: var(--blue-panel);
   color: var(--accent-dark);
 }
 
@@ -783,8 +862,8 @@ summary:focus-visible {
 }
 
 .capability-card:nth-child(odd) {
-  border-color: #d4e3ff;
-  background: #e9f1ff;
+  border-color: var(--line);
+  background: var(--blue-panel);
 }
 
 .capability-sequence.is-pinned .capability-card {
@@ -813,7 +892,7 @@ summary:focus-visible {
 
 .capability-card h3 {
   margin: 22px 0 8px;
-  color: var(--navy-deep);
+  color: var(--heading);
   font-size: 18px;
   font-weight: 800;
   line-height: 1.4;
@@ -892,7 +971,7 @@ summary:focus-visible {
 
 .reason-card h3 {
   margin: 23px 0 9px;
-  color: var(--navy-deep);
+  color: var(--heading);
   font-size: 17px;
   font-weight: 800;
   line-height: 1.4;
@@ -1099,7 +1178,7 @@ summary:focus-visible {
   padding: 17px;
   border: 1px solid var(--line);
   background: var(--soft);
-  color: var(--navy-deep);
+  color: var(--heading);
   font-size: 14px;
   font-weight: 750;
   line-height: 1.45;
@@ -1143,7 +1222,7 @@ summary:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  color: var(--navy-deep);
+  color: var(--heading);
   font-size: 16px;
   font-weight: 750;
   line-height: 1.5;
@@ -1241,8 +1320,8 @@ summary:focus-visible {
   width: 46px;
   height: 46px;
   place-items: center;
-  background: #edf2f8;
-  color: var(--navy);
+  background: var(--blue-icon);
+  color: var(--link);
 }
 
 .service-index {
@@ -1253,7 +1332,7 @@ summary:focus-visible {
 
 .service-card h3 {
   margin: 22px 0 8px;
-  color: var(--navy-deep);
+  color: var(--heading);
   font-size: 18px;
   font-weight: 800;
   line-height: 1.4;
@@ -1281,7 +1360,7 @@ summary:focus-visible {
 .request-copy h2 {
   max-width: 600px;
   margin: 0;
-  color: var(--navy-deep);
+  color: var(--heading);
   font-size: clamp(34px, 4vw, 48px);
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -1331,7 +1410,7 @@ summary:focus-visible {
   align-items: center;
   gap: 12px;
   border-bottom: 1px solid var(--line);
-  color: var(--navy-deep);
+  color: var(--heading);
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
@@ -1469,7 +1548,7 @@ summary:focus-visible {
   }
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1080px) {
   .site-header {
     min-height: 0;
     padding: 8px 0;
@@ -1484,6 +1563,10 @@ summary:focus-visible {
     display: none;
   }
 
+  .desktop-theme-toggle {
+    display: none;
+  }
+
   .header-inner {
     justify-content: flex-start;
   }
@@ -1493,7 +1576,13 @@ summary:focus-visible {
   }
 
   .header-quote {
+    min-width: 135px;
+    margin-left: 0;
+  }
+
+  .header-actions {
     margin-left: auto;
+    gap: 0;
   }
 
   .mobile-menu {
@@ -1507,7 +1596,7 @@ summary:focus-visible {
     width: 48px;
     height: 48px;
     place-items: center;
-    color: var(--navy);
+    color: var(--link);
     list-style: none;
     cursor: pointer;
   }
@@ -1542,8 +1631,8 @@ summary:focus-visible {
     align-items: center;
     justify-content: flex-start;
     gap: 12px;
-    border-bottom: 1px solid #edf0f4;
-    color: var(--navy-deep);
+    border-bottom: 1px solid var(--line);
+    color: var(--heading);
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
@@ -1555,8 +1644,21 @@ summary:focus-visible {
 
   .mobile-nav a:not(.mobile-quote):hover {
     transform: translateX(3px);
-    background: #eff5fd;
-    color: var(--accent-dark);
+    background: var(--mobile-hover);
+    color: var(--link);
+  }
+
+  .mobile-nav .mobile-theme-toggle {
+    display: inline-flex;
+    width: 100%;
+    min-height: 48px;
+    justify-content: flex-start;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--heading);
+    font-size: 14px;
   }
 
   .mobile-nav a span {
@@ -1591,7 +1693,7 @@ summary:focus-visible {
     min-height: 46px;
     justify-content: center;
     margin-top: 12px;
-    background: var(--accent-dark);
+    background: var(--button-bg);
     color: white;
   }
 
@@ -1958,8 +2060,21 @@ summary:focus-visible {
 }
 
 @media (max-width: 360px) {
+  .header-inner {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+
   .brand {
-    width: 124px;
+    width: 104px;
+  }
+
+  .header-quote {
+    padding-inline: 8px;
+  }
+
+  .mobile-menu summary {
+    width: 36px;
   }
 }
 
@@ -2074,4 +2189,41 @@ body,
   background-size:
     7px 7px,
     13px 13px;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .site-shell,
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .skip-link,
+html[data-theme="dark"] .partner-note,
+html[data-theme="dark"] .partner-note .note-icon,
+html[data-theme="dark"] .included-section,
+html[data-theme="dark"] .capabilities-section,
+html[data-theme="dark"] .services-section,
+html[data-theme="dark"] .reasons-section,
+html[data-theme="dark"] .reason-card,
+html[data-theme="dark"] .industries-section,
+html[data-theme="dark"] .industry-card,
+html[data-theme="dark"] .request-section,
+html[data-theme="dark"] .request-contact,
+html[data-theme="dark"] .service-card,
+html[data-theme="dark"] .capability-card:nth-child(even),
+html[data-theme="dark"] .service-icon,
+html[data-theme="dark"] .footer-brand,
+html[data-theme="dark"] .mobile-nav {
+  background-image:
+    radial-gradient(rgb(141 186 255 / 5%) 0.45px, transparent 0.65px),
+    radial-gradient(rgb(255 255 255 / 2%) 0.5px, transparent 0.75px);
+}
+
+html[data-theme="dark"] .header-inner::before {
+  background-image:
+    radial-gradient(rgb(141 186 255 / 7%) 0.45px, transparent 0.7px),
+    radial-gradient(rgb(255 255 255 / 3%) 0.5px, transparent 0.75px),
+    repeating-linear-gradient(
+      118deg,
+      transparent 0 4px,
+      rgb(141 186 255 / 3%) 4px 4.5px,
+      transparent 4.5px 9px
+    );
 }

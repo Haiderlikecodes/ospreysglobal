@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -34,6 +34,8 @@ import {
   ShieldCheck,
   ShoppingBag,
   Ship,
+  Moon,
+  Sun,
   Truck,
   Warehouse,
   X,
@@ -270,6 +272,23 @@ const questions = [
 
 export default function LandingPage() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("ospreys-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const initialDarkMode = savedTheme ? savedTheme === "dark" : prefersDark;
+
+    document.documentElement.dataset.theme = initialDarkMode ? "dark" : "light";
+    startTransition(() => setIsDarkMode(initialDarkMode));
+  }, []);
+
+  const toggleTheme = () => {
+    const nextDarkMode = !isDarkMode;
+    setIsDarkMode(nextDarkMode);
+    document.documentElement.dataset.theme = nextDarkMode ? "dark" : "light";
+    window.localStorage.setItem("ospreys-theme", nextDarkMode ? "dark" : "light");
+  };
 
   useGSAP(
     () => {
@@ -286,7 +305,7 @@ export default function LandingPage() {
             "-=0.32"
           )
           .from(
-            ".header-quote, .mobile-menu summary",
+            ".desktop-theme-toggle, .header-quote, .mobile-menu summary",
             { autoAlpha: 0, duration: 0.45 },
             "-=0.3"
           )
@@ -505,10 +524,27 @@ export default function LandingPage() {
             ))}
           </nav>
 
-          <a className="button button-primary header-quote" href={quoteUrl}>
-            Get a quote
-            <ArrowUpRight aria-hidden="true" size={17} />
-          </a>
+          <div className="header-actions">
+            <button
+              className="theme-toggle desktop-theme-toggle"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
+              aria-pressed={isDarkMode}
+              title={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
+            >
+              {isDarkMode ? (
+                <Sun aria-hidden="true" size={18} />
+              ) : (
+                <Moon aria-hidden="true" size={18} />
+              )}
+            </button>
+
+            <a className="button button-primary header-quote" href={quoteUrl}>
+              <span>Get a quote</span>
+              <ArrowUpRight aria-hidden="true" size={17} />
+            </a>
+          </div>
 
           <details className="mobile-menu">
             <summary aria-label="Toggle navigation">
@@ -523,6 +559,16 @@ export default function LandingPage() {
                   <ArrowUpRight aria-hidden="true" size={16} />
                 </a>
               ))}
+              <button
+                className="theme-toggle mobile-theme-toggle"
+                type="button"
+                onClick={toggleTheme}
+                aria-label={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
+                aria-pressed={isDarkMode}
+              >
+                {isDarkMode ? <Sun aria-hidden="true" size={18} /> : <Moon aria-hidden="true" size={18} />}
+                <span>{isDarkMode ? "Light mode" : "Dark mode"}</span>
+              </button>
               <a className="mobile-quote" href={quoteUrl}>
                 Get a quote <ArrowRight aria-hidden="true" size={16} />
               </a>
