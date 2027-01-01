@@ -270,7 +270,7 @@ summary:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(16px, 2vw, 31px);
+  gap: clamp(12px, 1.25vw, 18px);
 }
 
 .desktop-nav a {
@@ -1548,7 +1548,7 @@ summary:focus-visible {
   }
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1220px) {
   .site-header {
     min-height: 0;
     padding: 8px 0;
