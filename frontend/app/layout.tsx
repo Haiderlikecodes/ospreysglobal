@@ -9,9 +9,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "International Logistics | Ospreys Global",
+  title: "Ospreys Global | Third-Party Logistics",
   description:
-    "From your supplier’s door to your warehouse shelf. Ospreys Global coordinates freight, customs, trucking and storage with one point of contact.",
+    "Ospreys Global helps businesses coordinate freight, customs, purchase orders, warehousing, and inventory from Branchburg, New Jersey.",
 };
 
 export default function RootLayout({
