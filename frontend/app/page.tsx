@@ -53,6 +53,28 @@ const logisticsImages = {
   request: `${assetBasePath}/images/logistics/container-terminal.webp`,
 };
 
+function SectionPhoto({
+  src,
+  alt,
+  className,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  return (
+    <figure className={`section-photo image-reveal ${className ?? ""}`}>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 760px) 100vw, 40vw"
+        className="section-photo-image"
+      />
+    </figure>
+  );
+}
+
 const navigation = [
   { label: "Home", href: `${siteUrl}/`, icon: House },
   { label: "About us", href: `${siteUrl}/about/`, icon: Building2 },
@@ -472,6 +494,29 @@ export default function LandingPage() {
           });
         });
 
+        gsap.utils.toArray<HTMLElement>(".image-reveal").forEach((container) => {
+          const images = container.querySelectorAll<HTMLElement>("img");
+          if (!images.length) return;
+
+          gsap.fromTo(
+            images,
+            { clipPath: "inset(0 0 0 12%)", scale: 1.1, autoAlpha: 0 },
+            {
+              clipPath: "inset(0 0 0 0%)",
+              scale: 1,
+              autoAlpha: 1,
+              duration: 1,
+              stagger: 0.12,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: container,
+                start: "top 86%",
+                once: true,
+              },
+            }
+          );
+        });
+
         gsap.utils.toArray<HTMLElement>(".scroll-reveal").forEach((element) => {
           if (staggeredItems.has(element)) return;
 
@@ -518,7 +563,6 @@ export default function LandingPage() {
           <nav className="desktop-nav" aria-label="Main navigation">
             {navigation.map((item) => (
               <a key={item.label} href={item.href}>
-                <item.icon aria-hidden="true" size={15} strokeWidth={1.8} />
                 <span>{item.label}</span>
               </a>
             ))}
@@ -676,6 +720,11 @@ export default function LandingPage() {
           </div>
 
           <aside className="quote-card scroll-reveal hover-panel" aria-labelledby="quote-title">
+            <SectionPhoto
+              src={logisticsImages.partnerYard}
+              alt="Rows of shipping containers arranged across a port yard"
+              className="intro-quote-photo"
+            />
             <div className="quote-card-top">
               <span className="quote-icon">
                 <ClipboardCheck aria-hidden="true" size={22} />
@@ -714,6 +763,11 @@ export default function LandingPage() {
                 Every shipment is different. We bring the moving parts into one clear plan, built
                 around your order.
               </p>
+              <SectionPhoto
+                src={logisticsImages.request}
+                alt="A container terminal viewed from above"
+                className="included-section-photo"
+              />
             </div>
             <ul className="included-list stagger-reveal">
               {included.map((item, index) => (
@@ -734,7 +788,7 @@ export default function LandingPage() {
         >
           <div className="content-wrap">
             <div
-              className="partner-service-visual scroll-reveal"
+              className="partner-service-visual scroll-reveal image-reveal"
               role="img"
               aria-label="Container ships and cargo terminals at international ports"
             >
@@ -798,15 +852,22 @@ export default function LandingPage() {
 
         <section className="capabilities-section" aria-labelledby="capabilities-title">
           <div className="content-wrap">
-            <div className="capabilities-heading scroll-reveal">
-              <p className="section-kicker">Our in-house operations team</p>
-              <h2 className="text-reveal" id="capabilities-title">
-                Planning and <span className="accent-text">inventory support</span>
-              </h2>
-              <p>
-                Start with the problem you need to solve. Add other services over time, while
-                keeping one point of contact.
-              </p>
+            <div className="capabilities-intro">
+              <div className="capabilities-heading scroll-reveal">
+                <p className="section-kicker">Our in-house operations team</p>
+                <h2 className="text-reveal" id="capabilities-title">
+                  Planning and <span className="accent-text">inventory support</span>
+                </h2>
+                <p>
+                  Start with the problem you need to solve. Add other services over time, while
+                  keeping one point of contact.
+                </p>
+              </div>
+              <SectionPhoto
+                src={logisticsImages.partnerPort}
+                alt="Cargo ship and cranes moving freight through a seaport"
+                className="capabilities-section-photo"
+              />
             </div>
             <div className="capability-sequence">
               {capabilities.map((capability, index) => (
@@ -841,6 +902,11 @@ export default function LandingPage() {
                   Why work with <span className="accent-text">Ospreys</span>
                 </h2>
               </div>
+              <SectionPhoto
+                src={logisticsImages.partnerYard}
+                alt="Shipping containers lined up for coordinated freight handling"
+                className="reasons-section-photo"
+              />
             </div>
             <div className="reason-grid stagger-reveal scroll-card-sequence">
               {reasons.map((reason, index) => (
@@ -861,15 +927,22 @@ export default function LandingPage() {
 
         <section className="process-section" id="how-it-works" aria-labelledby="process-title">
           <div className="content-wrap">
-            <div className="process-heading scroll-reveal">
-              <p className="section-kicker section-kicker-light">From supplier to shelf</p>
-              <h2 className="text-reveal" id="process-title">
-                How it <span>works</span>
-              </h2>
-              <p>
-                We confirm what you need and send a written price. Start with one service and add
-                others later, with one point of contact throughout.
-              </p>
+            <div className="process-intro">
+              <div className="process-heading scroll-reveal">
+                <p className="section-kicker section-kicker-light">From supplier to shelf</p>
+                <h2 className="text-reveal" id="process-title">
+                  How it <span>works</span>
+                </h2>
+                <p>
+                  We confirm what you need and send a written price. Start with one service and add
+                  others later, with one point of contact throughout.
+                </p>
+              </div>
+              <SectionPhoto
+                src={logisticsImages.partnerPort}
+                alt="A cargo ship being handled at an international port"
+                className="process-section-photo"
+              />
             </div>
             <ol className="steps-grid stagger-reveal">
               {steps.map((step) => (
@@ -903,6 +976,11 @@ export default function LandingPage() {
               Storage, ordering, and delivery needs vary from one business to another. We start
               with the way your operation actually works.
             </p>
+            <SectionPhoto
+              src={logisticsImages.request}
+              alt="An aerial view of a busy container terminal"
+              className="industries-section-photo"
+            />
             <ul className="industry-grid stagger-reveal">
               {industries.map((industry, index) => (
                 <li className="industry-card scroll-reveal hover-panel" key={industry.title}>
@@ -925,6 +1003,11 @@ export default function LandingPage() {
                 <span className="accent-text">questions</span>
               </h2>
               <p>New to international shipping? Start with a question—or just talk to us.</p>
+              <SectionPhoto
+                src={logisticsImages.partnerYard}
+                alt="A container yard supporting international shipping"
+                className="faq-section-photo"
+              />
               <a className="text-link" href={`${siteUrl}/faqs/`}>
                 Read all FAQs <ArrowRight aria-hidden="true" size={16} />
               </a>
@@ -956,6 +1039,11 @@ export default function LandingPage() {
                 Browse all guides <ArrowRight aria-hidden="true" size={16} />
               </a>
             </div>
+            <SectionPhoto
+              src={logisticsImages.partnerPort}
+              alt="Cargo ships and cranes at a port"
+              className="guides-section-photo"
+            />
             <div className="service-grid stagger-reveal">
               {guides.map((guide, index) => (
                 <a
@@ -1000,7 +1088,7 @@ export default function LandingPage() {
               aria-label="Contact and headquarters"
             >
               <div
-                className="request-image"
+                className="request-image image-reveal"
                 role="img"
                 aria-label="An aerial view of a shipping container terminal"
               >
